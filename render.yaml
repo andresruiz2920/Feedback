@@ -31,7 +31,7 @@ services:
       - key: ADMIN_PASSWORD
         sync: false
       - key: LOAD_DEMO_DATA
-        value: "false"     # "true" = carga datos de ejemplo (solo para demostración)
+        value: "true"     # "true" = carga datos de ejemplo (solo para demostración)
       - key: MAIL_PROVIDER
         value: brevo
       - key: BREVO_API_KEY
