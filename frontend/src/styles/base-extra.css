@@ -1,0 +1,11 @@
+/* Estilos que en el original vivían dentro de base.html */
+.campo-password { position: relative; }
+.campo-password .campo-input { width: 100%; padding-right: 44px; }
+.btn-password-toggle {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  background: transparent; border: none; cursor: pointer; color: #00843D;
+  font-size: 1.05rem; line-height: 1; padding: 4px 8px;
+  display: inline-flex; align-items: center; justify-content: center; z-index: 5;
+}
+.btn-password-toggle:hover, .btn-password-toggle:focus { color: #005a28; outline: none; }
+body { font-family: "Poppins", sans-serif; }

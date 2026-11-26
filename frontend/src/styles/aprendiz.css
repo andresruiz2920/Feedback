@@ -1,0 +1,195 @@
+/* =========================================
+   FOTO DEL INSTRUCTOR
+   ========================================= */
+.instructor-foto {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f4f6;
+}
+
+.instructor-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sin-foto {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #10b981;
+    color: white;
+    font-size: 28px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   NOTIFICACIONES / TOAST
+   ========================================= */
+.toast-container {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    left: auto;
+    transform: none;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.toast-feedback {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transform: translateX(40px) scale(0.95);
+    transition: all 0.35s cubic-bezier(.34, 1.56, .64, 1);
+    pointer-events: auto;
+    min-width: 300px;
+    max-width: 400px;
+}
+
+.toast-feedback.success {
+    background: #22c55e;
+}
+
+.toast-feedback.error {
+    background: #ef4444;
+}
+
+.toast-feedback.show {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
+.toast-icon {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   ESTRELLAS  (CORREGIDO - sin temblor)
+   - Sin transform/scale en hover -> no cambia de tamano -> no tiembla
+   - Ancho fijo (inline-block + width) -> area de clic estable
+   - Solo cambia el color
+   ========================================= */
+.estrella-grupo {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.estrella {
+    display: inline-block;
+    width: 1.6rem;
+    text-align: center;
+    font-style: normal;
+    cursor: pointer;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: #d1d5db;
+    transition: color 0.15s ease;
+    user-select: none;
+}
+
+.estrella::before {
+    content: "\2605";
+}
+
+.estrella.activa {
+    color: #f59e0b;
+}
+
+/* =========================================
+   BADGES DE ESTADO
+   ========================================= */
+.badge-estado {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    width: fit-content;
+}
+
+.badge-pendiente {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge-evaluado {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+/* =========================================
+   BOTON DESHABILITADO
+   ========================================= */
+.btn-ver-evaluacion {
+    background: #9ca3af !important;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* =========================================
+   RESPONSIVE PARA NOTIFICACIONES
+   ========================================= */
+@media (max-width: 576px) {
+    .toast-container {
+        right: 15px;
+        bottom: 15px;
+        left: 15px;
+        align-items: stretch;
+    }
+
+    .toast-feedback {
+        min-width: auto;
+        max-width: none;
+        width: 100%;
+    }
+}
+/* =========================================
+   ETIQUETA LIKERT (dentro de la columna del criterio)
+   - Se ubica a la IZQUIERDA, junto al texto del criterio.
+   - Nunca debajo de las estrellas -> evita el bucle de mouseover.
+   ========================================= */
+.criterio-item .criterio-label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.criterio-item .label-likert {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 2px;
+    line-height: 1.2;
+}

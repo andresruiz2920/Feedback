@@ -1,0 +1,230 @@
+    .toast-container {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        left: auto;                  
+        transform: none;             
+        z-index: 1090;               
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        pointer-events: none;
+    }
+
+    .toast-feedback {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 24px;
+        border-radius: 16px;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 500;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+        transition: all 0.35s cubic-bezier(.34, 1.56, .64, 1);
+        pointer-events: auto;
+        min-width: 280px;
+    }
+
+    .toast-feedback.success {
+        background: #22c55e;
+    }
+
+    .toast-feedback.error {
+        background: #ef4444;
+    }
+
+    .toast-feedback.show {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+
+    /* =========================================================
+   LISTA DE CRITERIOS
+   ========================================================= */
+
+    .lista-criterios {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-height: 260px;
+        overflow-y: auto;
+        padding: 4px;
+    }
+
+    .criterio-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+    }
+
+    .criterio-texto {
+        flex: 1;
+        font-size: 14px;
+        color: #334155;
+        word-break: break-word;
+    }
+
+    .btn-eliminar-criterio {
+        border: none;
+        background: transparent;
+        color: #ef4444;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .btn-eliminar-criterio:hover {
+        background: #fee2e2;
+    }
+
+    .criterios-vacio {
+        padding: 18px;
+        text-align: center;
+        color: #94a3b8;
+        border: 1px dashed #cbd5e1;
+        border-radius: 10px;
+        font-size: 14px;
+    }
+
+
+    /* =========================================================
+   CAMPOS DE CONTRASEÑA — OJO DENTRO DEL CAMPO
+   ========================================================= */
+
+    .campo-password {
+        position: relative;
+        width: 100%;
+    }
+
+    .campo-password .campo-input {
+        width: 100%;
+        padding-right: 48px !important;
+    }
+
+    .campo-password .btn-password-toggle {
+        position: absolute;
+        top: 50%;
+        right: 6px;
+
+        width: 36px;
+        height: 36px;
+
+        transform: translateY(-50%);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 0;
+        margin: 0;
+
+        border: none;
+        border-radius: 8px;
+
+        background: transparent;
+        color: #6c757d;
+
+        cursor: pointer;
+        z-index: 3;
+
+        transition:
+            background-color 0.2s ease,
+            color 0.2s ease;
+    }
+
+    .campo-password .btn-password-toggle:hover {
+        background: rgba(0, 132, 61, 0.08);
+        color: var(--verde);
+    }
+
+    .campo-password .btn-password-toggle:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(0, 132, 61, 0.10);
+    }
+
+    .campo-password .btn-password-toggle i {
+        font-size: 1rem;
+        line-height: 1;
+    }
+
+    .admin-seccion-header.cronograma {
+        background: linear-gradient(90deg, #005a28, #00843D);
+        color: #fff;
+    }
+
+    .admin-seccion-header.evaluacion {
+        background: linear-gradient(90deg, #1a4a8a, #2d7dd2);
+        color: #fff;
+    }
+
+    .admin-seccion-header.reportes {
+        background: linear-gradient(90deg, #6c1a8a, #9b3dd2);
+        color: #fff;
+    }
+
+    /* =========================================================
+       CHECKLIST DE CRITERIOS
+       ========================================================= */
+    .lista-criterios-check {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 4px;
+    }
+
+    .criterio-check-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+
+    .criterio-check-item:hover {
+        background: #f1f5f9;
+        border-color: #cbd5e1;
+    }
+
+    .criterio-check-item.seleccionado {
+        background: #ecfdf5;
+        border-color: #10b981;
+    }
+
+    .criterio-check-item input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #10b981;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .criterio-check-item label {
+        margin: 0;
+        cursor: pointer;
+        font-size: 14px;
+        color: #334155;
+        flex: 1;
+    }
+
+    .criterio-check-item.seleccionado label {
+        color: #065f46;
+        font-weight: 500;
+    }

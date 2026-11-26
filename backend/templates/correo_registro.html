@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin: 0; padding: 0; background-color: #f4f6f8; font-family: Arial, sans-serif;">
+    <div style="max-width: 600px; margin: auto; padding: 20px;">
+
+        <!-- HEADER -->
+        <div style="background: linear-gradient(135deg, #00843D, #005a28); padding: 30px; border-radius: 10px 10px 0 0; text-align: center;">
+            <h1 style="color: #fff; margin: 0; font-size: 24px;">FeedBack</h1>
+        </div>
+
+        <!-- CONTENIDO -->
+        <div style="background: #ffffff; padding: 30px; border: 1px solid #dee2e6;">
+            <h2 style="color: #333; margin-top: 0;">Registro exitoso</h2>
+
+            <p style="color: #555; font-size: 16px;">
+                Hola <strong>{{ nombre }}</strong>, tu cuenta en el sistema
+                <strong>FeedBack</strong> ha sido creada correctamente.
+            </p>
+
+            <p style="color: #555; font-size: 16px;">
+                Estos son tus datos de acceso:
+            </p>
+
+            <div style="background: #f8f9fa; padding: 18px; border-radius: 8px; color: #333;">
+                <p style="margin: 0 0 8px;"><strong>Nombre:</strong> {{ nombre }}</p>
+                <p style="margin: 0 0 8px;"><strong>Apellidos:</strong> {{ apellido }}</p>
+                <p style="margin: 0 0 8px;"><strong>Tipo de documento:</strong> {{ tipoDocumento }}</p>
+                <p style="margin: 0 0 8px;"><strong>Número de documento:</strong> {{ numeroDocumento }}</p>
+                <p style="margin: 0 0 8px;"><strong>Contraseña:</strong> {{ password }}</p>
+                {% if es_aprendiz %}
+                <p style="margin: 0;"><strong>Ficha:</strong> {{ ficha }}</p>
+                {% endif %}
+            </div>
+
+            <p style="color: #999; font-size: 13px;">
+                Guarda estos datos en un lugar seguro.
+            </p>
+
+            <p style="color: #999; font-size: 13px;">
+                Si no esperabas este correo, puedes ignorarlo.
+            </p>
+        </div>
+
+        <!-- FOOTER -->
+        <div style="background: #f8f9fa; padding: 15px; text-align: center; border-radius: 0 0 10px 10px;">
+            <p style="color: #aaa; font-size: 12px; margin: 0;">
+                © 2026 SENA - Servicio Nacional de Aprendizaje & Software Rangers. Todos los derechos reservados.
+            </p>
+        </div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+# Blueprint de Render: crea la base de datos y el servicio web de una vez.
+# (Render > New > Blueprint > selecciona tu repositorio)
+databases:
+  - name: feedback-db
+    databaseName: feedback
+    plan: free
+    region: ohio
+
+services:
+  - type: web
+    name: feedback-sena
+    runtime: python
+    region: ohio
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: cd backend && uvicorn app:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: DATABASE_URL
+        fromDatabase:
+          name: feedback-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_USERNAME
+        sync: false        # lo escribes tú en el panel de Render
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: LOAD_DEMO_DATA
+        value: "false"     # "true" = carga datos de ejemplo (solo para demostración)
+      - key: MAIL_PROVIDER
+        value: brevo
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_DEFAULT_SENDER
+        sync: false

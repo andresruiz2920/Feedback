@@ -1,0 +1,27 @@
+# Secretos / entorno
+.env
+*.env
+!.env.example
+!backend/.env.example
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Fotos subidas por instructores (se pierden en Render; no se versionan)
+backend/static/img/instructores/*
+!backend/static/img/instructores/default-avatar.png
+
+# Editor / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,22 @@
+/* ============================================
+   SENA — Estilos principales
+   ============================================ */
+
+:root {
+    --verde:rgb(244, 245, 244);
+    --verde-oscuro: #eaeeec;
+    --verde-claro: #e6f4ed;
+    --dorado: #f5a623;
+    --gris-bg: #f4f6f8;
+    --font: 'Poppins', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font);
+    background: var(--gris-bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
